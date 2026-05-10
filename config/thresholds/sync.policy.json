@@ -1,0 +1,19 @@
+{
+  "resonance_latency_ms": 120,
+  "fidelity_min": 0.85,
+  "amalgama_target": 0.9,
+  "cut_rate_max": 0.02,
+  "buffer_capacity": 1024,
+  "flush_interval_ms": 8,
+  "alert_levels": {
+    "soft": {
+      "latency_multiplier": 1.0,
+      "amalgama_min": 0.7
+    },
+    "hard": {
+      "latency_multiplier": 1.5,
+      "amalgama_min": 0.6
+    }
+  },
+  "_ostp": true
+}

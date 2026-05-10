@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════
+#  OSTP · GORILLAHANDS · Hemisferios de ruteo semántico
+# ═══════════════════════════════════════════════════
+
+hemisferios:
+  A:
+    nombre: FluxSync
+    patron: "(sync|flush|stream|resonan)"
+    flags: IGNORECASE
+    destino: 02_FLUX_CORE
+    latencia_max_ms: 120
+    prioridad: 1
+
+  B:
+    nombre: QueryAnalysis
+    patron: "(query|analiz|report|metric)"
+    flags: IGNORECASE
+    destino: 03_SYNC_OP
+    latencia_max_ms: 200
+    prioridad: 2
+
+  C:
+    nombre: ConfigSystem
+    patron: "(config|set|policy|threshold)"
+    flags: IGNORECASE
+    destino: config
+    latencia_max_ms: 300
+    prioridad: 3
+
+fallback:
+  hemi: B
+  fidelidad_minima: 0.33
+  accion: log_and_continue

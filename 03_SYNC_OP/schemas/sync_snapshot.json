@@ -1,0 +1,17 @@
+{
+  "\": "http://json-schema.org/draft-07/schema#",
+  "title": "SyncSnapshot",
+  "description": "Registro de métricas OSTP por operación",
+  "type": "object",
+  "properties": {
+    "timestamp": { "type": "number", "description": "Unix timestamp (ms)" },
+    "intention": { "type": "string", "minLength": 1 },
+    "hemisphere": { "type": "string", "enum": ["A","B","C"] },
+    "latency_ms": { "type": "number", "minimum": 0 },
+    "fidelity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "amalgama_coef": { "type": "number", "minimum": 0, "maximum": 1 },
+    "alert": { "type": "boolean" }
+  },
+  "required": ["timestamp","intention","hemisphere","latency_ms","fidelity","amalgama_coef"],
+  "additionalProperties": false
+}

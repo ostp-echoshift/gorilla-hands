@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ostp:routes xmlns:ostp="https://ostp-echoshift.com/ns/v1">
+    <hemisferios>
+        <hemi id="A" nombre="FluxSync" destino="02_FLUX_CORE" latencia_max_ms="120" prioridad="1">
+            <patron flags="IGNORECASE">(sync|flush|stream|resonan)</patron>
+        </hemi>
+        <hemi id="B" nombre="QueryAnalysis" destino="03_SYNC_OP" latencia_max_ms="200" prioridad="2">
+            <patron flags="IGNORECASE">(query|analiz|report|metric)</patron>
+        </hemi>
+        <hemi id="C" nombre="ConfigSystem" destino="config" latencia_max_ms="300" prioridad="3">
+            <patron flags="IGNORECASE">(config|set|policy|threshold)</patron>
+        </hemi>
+    </hemisferios>
+    <fallback hemi="B" fidelidad_minima="0.33" accion="log_and_continue" />
+</ostp:routes>

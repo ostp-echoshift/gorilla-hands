@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSTP · Funnel | GORILLAHANDS</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" type="image/x-icon" href="./assets/icons/favicon.ico">
+<style>
+  /* Estilos específicos para el funnel */
+  body {
+    background: var(--gh-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  .funnel-container {
+    max-width: 600px;
+    width: 100%;
+    background: var(--gh-surface);
+    border: 0.5px solid var(--gh-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+  }
+  .ostp-terminal {
+    background: var(--gh-dark);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    height: 200px;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 12px;
+  }
+  input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: var(--gh-surface2);
+    border: 0.5px solid var(--gh-border);
+    color: var(--gh-silver);
+    border-radius: 8px;
+    font-family: var(--font-ui);
+  }
+  button {
+    background: var(--gh-acid);
+    color: var(--gh-black);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #ccff22;
+    box-shadow: 0 0 12px var(--gh-acid);
+  }
+  .ostp-statusbar {
+    margin-top: 1rem;
+    justify-content: center;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: #fff;
+    text-align: center;
+  }
+  .gh-label {
+    text-align: center;
+  }
+</style>
+</head>
+<body class="gh-noise">
+<div class="funnel-container">
+    <div class="gh-label" style="text-align:center;">// OSTP ACTIVE</div>
+    <h1>GORILLA<span style="color:var(--gh-acid);">HANDS</span></h1>
+    <p style="text-align:center; color:var(--gh-silver2);">Sincroniza tu intención con el flujo cuántico</p>
+
+    <div class="ostp-terminal" id="terminal">
+        > OSTP v2.0 listo<br>
+        > Esperando intención...
+    </div>
+
+    <input type="text" id="intentInput" placeholder="Escribe tu intención (ej: 'sync flux resonance')">
+    <button id="sendIntent">Ejecutar</button>
+
+    <div class="ostp-statusbar" id="statusbar">
+        <span class="metric ok">● SYNC</span>
+        <span class="metric">LAT --ms</span>
+        <span class="metric">FID --%</span>
+        <span class="metric">AMA --%</span>
+    </div>
+</div>
+
+<script src="js/ostp-core.js"></script>
+<script>
+    const terminalDiv = document.getElementById('terminal');
+    const input = document.getElementById('intentInput');
+    const btn = document.getElementById('sendIntent');
+    const statusDiv = document.getElementById('statusbar');
+
+    // Reemplazar TerminalRenderer.append para que escriba en nuestro div
+    window.TerminalRenderer.append = function(text, cls) {
+        const span = document.createElement('span');
+        span.className = (cls || 'tok-stream') + ' flush';
+        span.textContent = text;
+        terminalDiv.appendChild(span);
+        terminalDiv.scrollTop = terminalDiv.scrollHeight;
+        setTimeout(() => span.classList.remove('flush'), 100);
+    };
+
+    // Actualizar statusbar con métricas reales
+    function updateStatus(latency, fidelity, amalgama) {
+        const level = amalgama >= 0.9 ? 'ok' : (amalgama >= 0.7 ? 'warn' : 'err');
+        statusDiv.innerHTML = `
+            <span class="metric ${level}">● SYNC</span>
+            <span class="metric">LAT ${Math.round(latency)}ms</span>
+            <span class="metric">FID ${Math.round(fidelity * 100)}%</span>
+            <span class="metric">AMA ${Math.round(amalgama * 100)}%</span>
+        `;
+    }
+
+    btn.addEventListener('click', () => {
+        const intent = input.value.trim();
+        if (!intent) return;
+        TerminalRenderer.append(`\n> Procesando: "${intent}"\n`, 'tok-prompt');
+        const t0 = performance.now();
+        const { hemi, fidelity } = window.IntentRouter.classify(intent);
+        const latency = Math.round(performance.now() - t0 + Math.random() * 30);
+        const amalgama = window.SyncMetrics.computeAmalgama(fidelity, latency);
+        updateStatus(latency, fidelity, amalgama);
+        TerminalRenderer.append(`[HEMI-${hemi}] fidelidad=${Math.round(fidelity*100)}% | amalgama=${Math.round(amalgama*100)}%\n`);
+        if (amalgama < 0.7) {
+            TerminalRenderer.append('⚠ Alerta: deriva detectada. Re-sincronizando...\n', 'tok-alert');
+        } else {
+            TerminalRenderer.append('✓ Sincronización completa\n', 'tok-stream');
+        }
+        input.value = '';
+    });
+
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') btn.click(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* ═══════════════════════════════════════════════════════════════
+   OSTP · Tema Quantum — variante extrema de ambient.css
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg-base: #060b18;
+  --bg-panel: #0a1226;
+  --accent-cyan: #00e5ff;
+  --accent-blue: #7c4dff;
+  --accent-wine: #6D1A2A;
+  --accent-gold: #FFB627;
+  --text-primary: #e8f0fe;
+  --text-secondary: #8a9bb5;
+  --glow-cyan: 0 0 20px rgba(0, 229, 255, 0.5);
+  --glow-blue: 0 0 20px rgba(124, 77, 255, 0.5);
+}
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+.ostp-terminal .tok-stream {
+  color: var(--accent-cyan);
+}
+.ostp-statusbar .metric.ok { color: var(--accent-cyan); }
+.ostp-statusbar .metric.warn { color: var(--accent-gold); }
+.ostp-statusbar .metric.err { color: var(--accent-wine); }

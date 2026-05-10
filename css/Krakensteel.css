@@ -1,0 +1,303 @@
+/* ═══════════════════════════════════════════════════
+   GORILLAHANDS · KRAKEN STEEL DESIGN SYSTEM v2.0
+   Frontend: Industrial Chrome · Brushed Metal · Forge
+   ═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  /* ── Steel Palette ── */
+  --steel-void:      #05080C;
+  --steel-abyss:     #090D12;
+  --steel-deep:      #0E1318;
+  --steel-dark:      #141A21;
+  --steel-mid:       #1C252F;
+  --steel-surface:   #232E3A;
+  --steel-lift:      #2C3A47;
+  --steel-border:    #3A4A58;
+  --steel-rim:       #4E6070;
+
+  /* ── Chrome Spectrum ── */
+  --chrome-dim:      #6B8094;
+  --chrome-base:     #8BA0B5;
+  --chrome-mid:      #A8BFD0;
+  --chrome-bright:   #C8DCE8;
+  --chrome-shine:    #E2EEF5;
+  --chrome-flare:    #F0F8FF;
+  --chrome-white:    #FAFCFF;
+
+  /* ── Forge Accents ── */
+  --forge-cold:      #4A9ECC;    /* cold blue spark */
+  --forge-arc:       #7EC8E8;    /* arc weld highlight */
+  --forge-star:      #B8E4F7;    /* lens flare white-blue */
+  --forge-hot:       #E8F4FF;    /* overexposed specular */
+
+  /* ── Signal ── */
+  --signal-green:    #3DFF9A;
+  --signal-amber:    #FFB627;
+  --signal-red:      #FF3D5A;
+
+  /* ── Typography ── */
+  --font-display:    'Orbitron', 'Arial Narrow', sans-serif;
+  --font-ui:         'Rajdhani', sans-serif;
+  --font-mono:       'Share Tech Mono', monospace;
+
+  /* ── Radii ── */
+  --r-xs:  3px;
+  --r-sm:  5px;
+  --r-md:  8px;
+  --r-lg:  12px;
+  --r-xl:  18px;
+}
+
+/* ─────────────────────────────── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--steel-void);
+  color: var(--chrome-base);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────── SCROLLBAR CHROME ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--steel-abyss); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--chrome-dim), var(--steel-rim));
+  border-radius: 2px;
+}
+
+/* ─────────────────── BRUSHED METAL TEXTURE ── */
+.metal-texture {
+  position: relative;
+}
+.metal-texture::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    92deg,
+    transparent 0px,
+    rgba(255,255,255,0.012) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+/* ──────────────────────── GLOBAL STARFIELD ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(1px 1px at 15% 20%, rgba(180,220,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 8%,  rgba(200,230,255,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 88% 35%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33% 65%, rgba(160,210,240,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 90%, rgba(180,220,255,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 5%  80%, rgba(200,235,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 72%, rgba(170,215,245,0.5) 0%, transparent 100%);
+}
+
+/* ──────────────────────────── TYPOGRAPHY ── */
+.gh-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  background: linear-gradient(180deg,
+    var(--chrome-white) 0%,
+    var(--chrome-shine) 25%,
+    var(--chrome-mid) 55%,
+    var(--chrome-dim) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gh-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--forge-cold);
+}
+
+/* ──────────────────────────────── CHROME BUTTONS ── */
+.gh-btn {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 11px 26px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--steel-rim);
+  background: linear-gradient(180deg,
+    rgba(74,158,204,0.08) 0%,
+    rgba(44,58,71,0.4)    100%
+  );
+  color: var(--chrome-bright);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.gh-btn::before {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(200,230,255,0.08), transparent);
+  transition: left 0.4s ease;
+}
+.gh-btn:hover::before { left: 150%; }
+.gh-btn:hover {
+  border-color: var(--forge-arc);
+  color: var(--chrome-white);
+  box-shadow: 0 0 16px rgba(74,158,204,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.gh-btn-primary {
+  background: linear-gradient(180deg,
+    #3A7FA8 0%,
+    #1E5A7A 40%,
+    #123D54 100%
+  );
+  border-color: var(--forge-arc);
+  color: var(--chrome-white);
+  box-shadow: 0 2px 12px rgba(74,158,204,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.gh-btn-primary:hover {
+  background: linear-gradient(180deg, #4A9ECC 0%, #267099 40%, #1A5272 100%);
+  box-shadow: 0 4px 20px rgba(74,158,204,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  color: var(--chrome-white);
+}
+
+/* ────────────────────────── STEEL CARDS ── */
+.gh-card {
+  background: linear-gradient(145deg,
+    var(--steel-surface) 0%,
+    var(--steel-mid)     100%
+  );
+  border: 0.5px solid var(--steel-border);
+  border-top-color: var(--steel-rim);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  position: relative;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.gh-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,220,232,0.25), transparent);
+  border-radius: 0 0 4px 4px;
+}
+.gh-card:hover {
+  border-color: var(--chrome-dim);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 0.5px var(--steel-rim);
+}
+
+/* ──────────────────────────── BADGES ── */
+.gh-badge {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  display: inline-block;
+}
+.gh-badge-steel {
+  background: rgba(74,158,204,0.1);
+  color: var(--forge-arc);
+  border: 0.5px solid rgba(74,158,204,0.35);
+}
+.gh-badge-chrome {
+  background: rgba(200,220,232,0.08);
+  color: var(--chrome-mid);
+  border: 0.5px solid var(--steel-border);
+}
+.gh-badge-signal {
+  background: rgba(61,255,154,0.08);
+  color: var(--signal-green);
+  border: 0.5px solid rgba(61,255,154,0.3);
+}
+.gh-badge-hot {
+  background: rgba(255,182,39,0.08);
+  color: var(--signal-amber);
+  border: 0.5px solid rgba(255,182,39,0.3);
+}
+
+/* ──────────────────── INPUTS ── */
+.gh-input {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  background: var(--steel-deep);
+  border: 0.5px solid var(--steel-border);
+  border-top-color: var(--steel-mid);
+  border-radius: var(--r-xs);
+  color: var(--chrome-bright);
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.gh-input:focus {
+  border-color: var(--forge-cold);
+  box-shadow: 0 0 0 3px rgba(74,158,204,0.12);
+}
+.gh-input::placeholder { color: var(--steel-rim); }
+
+/* ──────────────────── DIVIDER ── */
+.gh-divider {
+  border: none;
+  height: 0.5px;
+  background: linear-gradient(90deg, transparent, var(--steel-border), transparent);
+  margin: 1.5rem 0;
+}
+
+/* ──────────────── SPECULAR FLARE helper ── */
+.flare {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+.flare-lg {
+  width: 6px; height: 6px;
+  background: radial-gradient(circle, #fff 0%, rgba(180,224,247,0.6) 40%, transparent 70%);
+}
+.flare-cross::before, .flare-cross::after {
+  content: '';
+  position: absolute;
+  background: rgba(200,230,250,0.7);
+  border-radius: 1px;
+}
+.flare-cross::before { width: 1px; height: 24px; top: -12px; left: 50%; }
+.flare-cross::after  { width: 24px; height: 1px; left: -12px; top: 50%; }
+
+/* ──────────────── RIVET decoration ── */
+.rivets {
+  display: flex; gap: 8px; align-items: center;
+  margin-bottom: 0.75rem;
+}
+.rivet {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--chrome-shine), var(--chrome-dim));
+  box-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}

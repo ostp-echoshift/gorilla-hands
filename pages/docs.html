@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>Docs · GORILLAHANDS</title>
+  
+  <!-- Carga de styles.css con fallback de variables críticas -->
+  <link rel="stylesheet" href="../css/styles.css" onerror="console.warn('⚠ styles.css no cargado — usando fallback')"/>
+  
+  <style>
+    /* ── FALLBACK DE VARIABLES (si styles.css falla) ── */
+    :root {
+      --gh-black: #080808;
+      --gh-dark: #111111;
+      --gh-surface: #1A1A1A;
+      --gh-surface2: #242424;
+      --gh-border: #2E2E2E;
+      --gh-silver: #C8C8C8;
+      --gh-silver2: #8A8A8A;
+      --gh-silver3: #555555;
+      --gh-acid: #B8FF00;
+      --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+      --font-ui: 'Barlow Condensed', sans-serif;
+      --font-mono: 'Consolas', monospace;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+    }
+
+    /* ── LAYOUT BASE ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--gh-black, #080808);
+      color: var(--gh-silver, #C8C8C8);
+      font-family: var(--font-ui, sans-serif);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--gh-border, #2E2E2E);
+    }
+    .header-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .header-logo img { width: 32px; height: 32px; object-fit: contain; }
+    .header-logo-text {
+      font-family: var(--font-display, sans-serif);
+      font-size: 18px; letter-spacing: 0.06em; color: #fff;
+    }
+    .back-link {
+      font-family: var(--font-ui, sans-serif);
+      font-size: 12px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gh-silver2, #8A8A8A);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .back-link:hover { color: #fff; }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+      padding-top: 60px;
+    }
+
+    .docs-sidebar {
+      background: var(--gh-dark, #111111);
+      border-right: 0.5px solid var(--gh-border, #2E2E2E);
+      padding: 2rem 1.5rem;
+      position: sticky; top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+    }
+    .sidebar-section { margin-bottom: 2rem; }
+    .sidebar-title {
+      font-family: var(--font-ui, sans-serif);
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gh-silver3, #555555);
+      margin-bottom: 0.75rem;
+    }
+    .sidebar-link {
+      display: block;
+      font-family: var(--font-ui, sans-serif);
+      font-size: 13px;
+      color: var(--gh-silver2, #8A8A8A);
+      text-decoration: none;
+      padding: 5px 0;
+      transition: color 0.15s;
+      cursor: pointer;
+    }
+    .sidebar-link:hover,
+    .sidebar-link.active { color: #fff; }
+    .sidebar-link.active { color: var(--gh-acid, #B8FF00); font-weight: 600; }
+
+    .docs-content {
+      padding: 3rem 4rem 5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .docs-h1 {
+      font-family: var(--font-display, sans-serif);
+      font-size: 56px; color: #fff; margin-bottom: 0.5rem;
+    }
+    .docs-lead {
+      font-family: var(--font-ui, sans-serif);
+      font-size: 14px; color: var(--gh-silver2, #8A8A8A);
+      letter-spacing: 0.06em; margin-bottom: 3rem;
+    }
+    .docs-h2 {
+      font-family: var(--font-display, sans-serif);
+      font-size: 32px; color: #fff;
+      margin: 2.5rem 0 1rem;
+    }
+    .docs-p {
+      font-size: 14px; color: var(--gh-silver2, #8A8A8A);
+      line-height: 1.8; margin-bottom: 1rem;
+    }
+
+    .code-block {
+      background: var(--gh-surface2, #242424);
+      border: 0.5px solid var(--gh-border, #2E2E2E);
+      border-radius: var(--r-md, 10px);
+      padding: 1.25rem;
+      margin: 1rem 0 1.5rem;
+      font-family: var(--font-mono, monospace);
+      font-size: 12px;
+      color: #B8FF00;
+      overflow-x: auto;
+      line-height: 1.8;
+      white-space: pre;
+    }
+    .code-comment { color: var(--gh-silver3, #555555); }
+
+    .endpoint-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0.75rem 1rem;
+      background: var(--gh-surface, #1A1A1A);
+      border-radius: var(--r-sm, 6px);
+      margin-bottom: 6px;
+    }
+    .method {
+      font-family: var(--font-ui, sans-serif);
+      font-weight: 700; font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 3px 8px; border-radius: 3px;
+      min-width: 46px; text-align: center;
+    }
+    .get { background: rgba(29,158,117,0.15); color: #1D9E75; }
+    .post { background: rgba(24,95,165,0.15); color: #378ADD; }
+    .endpoint-path {
+      font-family: monospace; font-size: 13px;
+      color: var(--gh-silver, #C8C8C8);
+    }
+    .endpoint-desc {
+      font-size: 12px; color: var(--gh-silver2, #8A8A8A);
+      margin-left: auto;
+    }
+
+    /* ── RESPONSIVE (CORREGIDO) ── */
+    @media (max-width: 768px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .docs-sidebar { display: none; }
+      .docs-content { padding: 2rem; }
+    }
+
+    /* ── UTILIDADES GH ── */
+    .gh-label {
+      font-family: var(--font-ui, sans-serif);
+      font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; font-size: 11px;
+      color: var(--gh-silver2, #8A8A8A);
+    }
+    .gh-noise::after {
+      content: ''; position: fixed; inset: 0;
+      pointer-events: none; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px; z-index: 9999;
+    }
+  </style>
+</head>
+<body class="gh-noise">
+
+<header class="site-header">
+  <a class="header-logo" href="../index.html">
+    <img src="../assets/logos/gorilla-logo.png" alt="GH" onerror="this.style.display='none';console.warn('⚠ Logo no encontrado')"/>
+    <div class="header-logo-text">GORILLAHANDS</div>
+  </a>
+  <a class="back-link" href="../index.html">← Home</a>
+</header>
+
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Inicio</div>
+      <a class="sidebar-link active" data-section="intro">Introducción</a>
+      <a class="sidebar-link" data-section="auth">Autenticación</a>
+      <a class="sidebar-link" data-section="limits">Rate Limits</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Apps</div>
+      <a class="sidebar-link" data-section="app-deudas">01 · Deuda Split</a>
+      <a class="sidebar-link" data-section="app-facturas">02 · Factura Pro</a>
+      <a class="sidebar-link" data-section="app-voz">03 · Voz Recuerda</a>
+      <a class="sidebar-link" data-section="app-medico">04 · Historial MX</a>
+      <a class="sidebar-link" data-section="app-hogar">05 · Casa Doc</a>
+      <a class="sidebar-link" data-section="app-escolar">06 · Portafolio Kid</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">API Reference</div>
+      <a class="sidebar-link" data-section="endpoints">Endpoints</a>
+      <a class="sidebar-link" data-section="webhooks">Webhooks</a>
+      <a class="sidebar-link" data-section="sdks">SDKs</a>
+      <a class="sidebar-link" data-section="changelog">Changelog</a>
+    </div>
+  </aside>
+
+  <main class="docs-content" id="docs-main">
+    <div class="gh-label" style="margin-bottom:0.5rem;">Documentación</div>
+    <h1 class="docs-h1">GORILLAHANDS API</h1>
+    <p class="docs-lead">LLM Streaming Service · v1.0 · REST + WebSocket</p>
+
+    <section id="section-intro">
+      <h2 class="docs-h2">Autenticación</h2>
+      <p class="docs-p">Todas las solicitudes requieren un token Bearer obtenido al suscribirse. Incluye el header en cada request.</p>
+      <div class="code-block"><span class="code-comment"># Ejemplo de autenticación</span>
+curl -X GET https://api.gorillahands.io/v1/me \
+  -H "Authorization: Bearer gh_live_xxxxxxxxxxxxx" \
+  -H "Content-Type: application/json"</div>
+
+      <h2 class="docs-h2">Endpoints principales</h2>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/v1/me</span><span class="endpoint-desc">Perfil del usuario</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/v1/apps</span><span class="endpoint-desc">Lista de apps activas</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/v1/split/groups</span><span class="endpoint-desc">Crear grupo Deuda Split</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/v1/split/expenses</span><span class="endpoint-desc">Registrar gasto</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/v1/split/balance</span><span class="endpoint-desc">Balance del grupo</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/v1/invoices</span><span class="endpoint-desc">Generar factura PDF</span></div>
+      <div class="endpoint-row"><span class="method get">GET</span><span class="endpoint-path">/v1/medical/profile</span><span class="endpoint-desc">Perfil médico</span></div>
+      <div class="endpoint-row"><span class="method post">POST</span><span class="endpoint-path">/v1/home/items</span><span class="endpoint-desc">Agregar item al hogar</span></div>
+
+      <h2 class="docs-h2">Ejemplo: crear un gasto compartido</h2>
+      <div class="code-block"><span class="code-comment"># POST /v1/split/expenses</span>
+{
+  "group_id": "grp_abc123",
+  "description": "Renta de Junio",
+  "amount": 12000,
+  "currency": "MXN",
+  "paid_by": "user_maria",
+  "split_with": ["user_carlos", "user_jorge"],
+  "split_type": "equal"
+}
+
+<span class="code-comment"># Response</span>
+{
+  "expense_id": "exp_xyz789",
+  "status": "created",
+  "balances": {
+    "user_carlos": -4000,
+    "user_jorge": -4000,
+    "user_maria": 8000
+  }
+}</div>
+
+      <h2 class="docs-h2">Rate Limits</h2>
+      <p class="docs-p">La API permite 1,000 requests por hora por token. Los endpoints de generación de PDF cuentan como 10 requests por llamada.</p>
+
+      <div style="margin-top:3rem;padding:1.5rem;background:var(--gh-surface, #1A1A1A);border:0.5px solid var(--gh-border, #2E2E2E);border-radius:var(--r-lg, 16px);">
+        <div class="gh-label" style="margin-bottom:0.5rem;">¿Preguntas?</div>
+        <p style="font-size:14px;color:var(--gh-silver2, #8A8A8A);">Soporte técnico en soporte@gorillahands.io · Respuesta en menos de 24h para suscriptores.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // ── NAVEGACIÓN SIDEBAR (mínimo viable) ──
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('.sidebar-link');
+    const main = document.getElementById('docs-main');
+    
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Remover active de todos
+        links.forEach(l => l.classList.remove('active'));
+        // Activar clickeado
+        link.classList.add('active');
+        
+        // Simular carga de sección (placeholder)
+        const section = link.dataset.section;
+        console.log(`[DOCS] Navegando a: ${section}`);
+        // TODO: Implementar carga dinámica de secciones
+      });
+    });
+    
+    // Verificar carga de assets
+    if (!CSS.supports('(--gh-acid: #B8FF00)')) {
+      console.warn('⚠ CSS Variables no soportadas — usando fallback estático');
+    }
+  });
+</script>
+
+    <script src="../js/ostp-core.js"></script>
+</body>
+</html>
